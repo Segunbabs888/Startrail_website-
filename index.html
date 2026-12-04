@@ -58,7 +58,7 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 .nav a:hover{background:#ffffff1a}
 .top .btn{min-height:42px;padding:0 18px;font-size:15px}
 .menu{display:none;margin-left:auto;background:none;border:2px solid #ffffff55;color:#fff;border-radius:10px;width:46px;height:44px;font-size:20px;cursor:pointer}
-@media(max-width:1060px){.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--night);flex-direction:column;padding:8px max(5vw,16px) 18px}.nav.open{display:flex}.nav a{font-size:17px;padding:12px}.menu{display:block}.top .btn{display:none}}
+@media(max-width:1140px){.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--night);flex-direction:column;padding:8px max(5vw,16px) 18px}.nav.open{display:flex}.nav a{font-size:17px;padding:12px}.menu{display:block}.top .btn{display:none}}
 </style>
 <header class="top">
  <div class="wrap">
@@ -67,7 +67,7 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
    <span><b>Star Trail</b><small>EARLY LEARNING SCHOOL</small></span>
   </a>
   <nav class="nav" id="nav">
-   <a href="#about">About</a><a href="#programs">Programs</a><a href="#day">A day here</a><a href="#journal">Parent journal</a><a href="#families">Families</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a>
+   <a href="#about">About</a><a href="#programs">Programs</a><a href="#day">A day here</a><a href="#gallery">Gallery</a><a href="#journal">Parent journal</a><a href="#families">Families</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a>
   </nav>
   <a class="btn c" href="#visit">Book a visit</a>
   <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
@@ -75,7 +75,16 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 </header>
 
 <style>
-.hero{background:linear-gradient(#1c1a4d,#2a2774 70%,#3a3592);color:#fff;padding-bottom:0;position:relative}
+.hero{background:#1c1a4d;color:#fff;padding-bottom:0;position:relative;overflow:hidden;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-1}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center 35%;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+.slide.on{opacity:1;animation:kb 8s linear forwards}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1c1a4de0 0%,#1c1a4d9e 38%,#1c1a4dad 70%,#1c1a4d 100%)}
+.hero h1,.hero p,.facts{text-shadow:0 2px 12px #0008}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer;opacity:.8}
+.dots button[aria-current=true]{background:var(--sun);border-color:var(--sun);opacity:1}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;text-align:center}
 .hero h1{font-size:clamp(40px,6vw,68px);margin:6px auto 10px;max-width:15ch}
 .hero h1 span{color:var(--sun)}
@@ -84,7 +93,7 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 .hero .btn.g{color:#fff}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-weight:700;font-size:15px;color:#c8c5f5;margin:6px 0 0}
 .facts span::before{content:"★ ";color:var(--sun)}
-.scene{display:block;width:100%;height:clamp(220px,30vw,360px);margin-top:18px}
+.scene{display:block;width:100%;height:clamp(150px,20vw,250px);margin-top:6px}
 @keyframes tw{50%{opacity:.25}}.tw{animation:tw 3s ease-in-out infinite}
 .hero h1{animation:up .8s .1s both}.hero p{animation:up .8s .25s both}.hero .cta{animation:up .8s .4s both}.hero .facts{animation:up .8s .55s both}
 .trail{stroke-dasharray:2 14;animation:none}
@@ -96,13 +105,15 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 .house{animation:up .9s .3s both}
 </style>
 <section class="band hero" id="home">
+ <div class="slides" id="slides" aria-hidden="true"></div>
  <div class="wrap">
   <h1>Here, every child is a <span>star</span></h1>
   <p>A warm, safe nursery and preschool in Lekki 1 for children from 6 months to 5 years. Play-based learning on an EYFS foundation, and a daily journal so you never miss a moment.</p>
   <div class="cta"><a class="btn c" href="#visit">Book a free demo class</a><a class="btn g" href="#programs">See our programs</a></div>
   <div class="facts"><span>Ages 6 months – 5 years</span><span>Mon – Fri, 7:00am – 5:30pm</span><span>19b Adewunmi Adebimpe Drive, Lekki 1</span></div>
+  <div class="dots" id="dots" role="group" aria-label="Choose photo"></div>
  </div>
- <svg class="scene" id="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of the school under a trail of stars">
+ <svg class="scene" id="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A trail of stars over the hills">
   <defs>
    <path id="st" d="M0-10l2.9 6 6.6.8-4.9 4.6 1.3 6.6L0 4.8l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"/>
    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4bb0"/><stop offset="1" stop-color="#2e2c7d"/></linearGradient>
@@ -115,23 +126,8 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
   <g transform="translate(330 128) scale(1.8)"><use class="bigst s1" href="#st" fill="#ffc93c"/></g>
   <g transform="translate(600 70) scale(2.4)"><use class="bigst s2" href="#st" fill="#ffc93c"/></g>
   <g transform="translate(880 118) scale(1.8)"><use class="bigst s3" href="#st" fill="#ffc93c"/></g>
-  <path d="M0 290 Q 300 220 620 270 T 1200 250 V360 H0z" fill="url(#hill)"/>
+  <path d="M0 290 Q 300 220 620 270 T 1200 250 V360 H0z" fill="url(#hill)" opacity=".85"/>
   <path d="M0 320 Q 260 280 560 312 T 1200 300 V360 H0z" fill="url(#hill2)"/>
-  <g transform="translate(520 196)"><g class="house">
-   <path d="M-8 74 h176 v18 h-176z" fill="#000" opacity=".18"/>
-   <rect x="0" y="40" width="160" height="76" rx="6" fill="#fff4e8"/>
-   <rect x="120" y="40" width="40" height="76" fill="#f1dcc8"/>
-   <path d="M-14 46 L80 -6 L174 46z" fill="#ff6b5b"/><path d="M80 -6 L174 46 H140z" fill="#d9442f"/>
-   <rect x="64" y="70" width="32" height="46" rx="16" fill="#2a2774"/><circle cx="89" cy="94" r="2.5" fill="#ffc93c"/>
-   <rect x="16" y="62" width="30" height="26" rx="5" fill="#ffc93c"/><rect x="114" y="62" width="30" height="26" rx="5" fill="#ffc93c"/>
-   <path d="M31 62v26M16 75h30M129 62v26M114 75h30" stroke="#fff4e8" stroke-width="3"/>
-   <circle cx="80" cy="22" r="10" fill="#fff4e8"/><use href="#st" x="80" y="23" transform="translate(80 23) scale(.7) translate(-80 -23)" fill="#ffc93c"/>
-  </g></g>
-  <g class="kid1"><circle cx="420" cy="276" r="11" fill="#ffb199"/><rect x="410" y="287" width="20" height="26" rx="8" fill="#ffc93c"/><path d="M430 290 L470 230" stroke="#fff" stroke-width="2"/><path class="kite" d="M470 230 l-14 -26 l26 6 z" fill="#ff6b5b"/></g>
-  <g class="kid2"><circle cx="760" cy="282" r="11" fill="#ffb199"/><rect x="750" y="293" width="20" height="24" rx="8" fill="#ff6b5b"/></g>
-  <g class="kid3"><circle cx="805" cy="290" r="9" fill="#ffb199"/><rect x="797" y="299" width="16" height="20" rx="7" fill="#fff"/></g>
-  <g fill="#0b8f7a"><circle cx="190" cy="282" r="34"/><circle cx="228" cy="270" r="28"/><circle cx="1010" cy="268" r="36"/></g>
-  <g fill="#14c3a6"><circle cx="180" cy="270" r="22"/><circle cx="1000" cy="256" r="22"/></g>
  </svg>
 </section>
 
@@ -221,6 +217,26 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
    <ol class="sched" id="sched"></ol>
    <p class="small">Sample timetable. Times vary by class and are shared at enrolment.</p>
   </div>
+ </div>
+</section>
+
+<style>
+.gal{background:var(--soft)}
+.ghead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.gbtns{display:flex;gap:10px}
+.gbtns button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.gbtns button:hover{border-color:var(--coral);color:var(--coralD)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 2px 12px;scrollbar-width:thin}
+.strip figure{flex:none;width:min(78vw,380px);margin:0;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.strip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.strip figure:hover img{transform:scale(1.06)}
+.strip figcaption{padding:12px 16px;font-weight:700;font-size:15px}
+</style>
+<section class="band gal" id="gallery">
+ <div class="wrap">
+  <div class="ghead"><div><h2>A peek inside Star Trail</h2><p class="lead" style="margin:0">Real moments from our classrooms and play areas.</p></div>
+  <div class="gbtns"><button type="button" id="gp" aria-label="Previous photos">&#8592;</button><button type="button" id="gn" aria-label="Next photos">&#8594;</button></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery"></div>
  </div>
 </section>
 
@@ -372,7 +388,7 @@ form.f{background:var(--card);border:2px solid var(--line);border-radius:26px;pa
     <li><a href="https://www.google.com/maps/search/?api=1&query=19b+Adewunmi+Adebimpe+Drive+Lekki+Phase+1+Lagos" target="_blank" rel="noopener">Get directions</a></li>
    </ul></div>
    <div><h3>Opening hours</h3><ul><li>Monday – Friday<br><b style="color:#fff">7:00am – 5:30pm</b></li><li>Weekends and public holidays: closed</li></ul></div>
-   <div><h3>Explore</h3><ul><li><a href="#about">About us</a></li><li><a href="#programs">Programs</a></li><li><a href="#journal">Parent journal</a></li><li><a href="#families">Testimonials</a></li><li><a href="#faqs">FAQs</a></li><li><a href="https://www.instagram.com/startrailelc/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+   <div><h3>Explore</h3><ul><li><a href="#about">About us</a></li><li><a href="#programs">Programs</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#journal">Parent journal</a></li><li><a href="#families">Testimonials</a></li><li><a href="#faqs">FAQs</a></li><li><a href="https://www.instagram.com/startrailelc/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
   </div>
   <div class="copy"><span>© 2026 Star Trail Early Learning School, Lekki, Lagos.</span><span>Here, every child is a star.</span></div>
  </div>
@@ -385,7 +401,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 document.documentElement.classList.add('js');
-const rvSel='.band:not(.hero) h2, .band:not(.hero) .lead, .ticks li, .mission, .pc, .facil div, .sched li, .jr ul, .phone, .tq, .fq details, .steps li, form.f, .fgrid>div';
+const rvSel='.band:not(.hero) h2, .band:not(.hero) .lead, .ticks li, .mission, .pc, .facil div, .sched li, .jr ul, .phone, .strip, .tq, .fq details, .steps li, form.f, .fgrid>div';
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
 const arm=()=>{document.querySelectorAll(rvSel).forEach(el=>{if(el.classList.contains('rv'))return;const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',(Math.min(sib,5)*.08)+'s');el.classList.add('rv');io?io.observe(el):el.classList.add('in')})};
 setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),1500);
@@ -397,6 +413,29 @@ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const stars=(n,w,h)=>Array.from({length:n},(_,i)=>`<circle class="${i%4?'':'tw'}" style="animation-delay:${(rnd()*3).toFixed(1)}s" cx="${(rnd()*w).toFixed(0)}" cy="${(rnd()*h).toFixed(0)}" r="${(rnd()*1.6+.5).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
 $('#sky').innerHTML=stars(70,1200,240);
 const js=$('#jsky');const drawJ=()=>{seed=11;js.innerHTML=stars(60,js.clientWidth||1200,js.clientHeight||700)};const jro=new ResizeObserver(drawJ);jro.observe(js);
+
+const IMG='https://startrailels.com/wp-content/uploads/2025/07/';
+const photos=[
+ ['EDIT-23','Building with colourful blocks'],['EDIT-3','Circle time with our teachers'],['EDIT-75','Proud of his sight-word work'],
+ ['EDIT-31','Ride-on fun in the play room'],['EDIT-88','Counting with number boards'],['EDIT-73','Tracing letters and shapes'],
+ ['EDIT-43','Down the slide'],['EDIT-2','Our indoor play area'],['EDIT-10','Reading corner and classroom']];
+const heroSet=photos.slice(0,5);
+const sl=$('#slides'),dots=$('#dots');
+sl.innerHTML=heroSet.map((p,i)=>`<div class="slide${i?'':' on'}" style="background-image:url('${IMG}${p[0]}.jpg')"></div>`).join('');
+dots.innerHTML=heroSet.map((p,i)=>`<button type="button" aria-label="${p[1]}" aria-current="${!i}"></button>`).join('');
+const slides=[...sl.children],db=[...dots.children];let si=0,timer=null;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const show=i=>{slides[si].classList.remove('on');db[si].setAttribute('aria-current','false');si=(i+slides.length)%slides.length;const el=slides[si];el.classList.remove('on');void el.offsetWidth;el.classList.add('on');db[si].setAttribute('aria-current','true')};
+const play=()=>{clearInterval(timer);if(!still)timer=setInterval(()=>show(si+1),6000)};
+heroSet.slice(1).forEach(p=>{const im=new Image();im.src=IMG+p[0]+'.jpg'});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(db.indexOf(b));play()}});
+document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());
+play();
+const strip=$('#strip');
+strip.innerHTML=photos.map(p=>`<figure><img src="${IMG}${p[0]}.jpg" alt="${p[1]}" loading="lazy" width="400" height="300"><figcaption>${p[1]}</figcaption></figure>`).join('');
+const step=d=>strip.scrollBy({left:d*(strip.firstElementChild.offsetWidth+16),behavior:'smooth'});
+$('#gp').addEventListener('click',()=>step(-1));$('#gn').addEventListener('click',()=>step(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
 const progs=[
  {n:'Infants',a:'6 – 18 months',c:'#ff6b5b',bg:'#ffe3df',t:'Even our youngest are active learners. Feeding, nappy changes and naps become calm moments of connection and discovery.',l:['Responsive, one-to-one care','Sensory play and music','Tummy time and first steps','Daily routine shared in the journal']},
