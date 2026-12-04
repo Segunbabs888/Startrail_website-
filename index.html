@@ -32,18 +32,13 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 .btn.c{background:var(--coral);color:#fff;box-shadow:0 4px 0 #c9402f}.btn.c:hover{background:#ff5644}
 .btn.g{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-/* motion */
-@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
-@keyframes bob{50%{transform:translateY(-8px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes shoot{0%{transform:translate(0,0);opacity:0}8%{opacity:1}30%{transform:translate(-420px,180px);opacity:0}100%{opacity:0;transform:translate(-420px,180px)}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #25d36699}60%{box-shadow:0 0 0 16px #25d36600}}
-.js .rv{opacity:0;transform:translateY(28px)}
-.js .rv.in{animation:up .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
-.btn{transition:transform .18s,box-shadow .18s,background .18s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+/* motion: calm scroll reveals only */
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.js .rv,.js .rv-l,.js .rv-r,.js .rv-z{opacity:0;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+.js .rv{transform:translateY(28px)}.js .rv-l{transform:translateX(-40px)}.js .rv-r{transform:translateX(40px)}.js .rv-z{transform:scale(.96)}
+.js .in{opacity:1;transform:none}
+.btn{transition:background .2s,box-shadow .2s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.js .rv-l,.js .rv-r,.js .rv-z{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -77,9 +72,9 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 <style>
 .hero{background:#1c1a4d;color:#fff;padding-bottom:0;position:relative;overflow:hidden;isolation:isolate}
 .slides{position:absolute;inset:0;z-index:-1}
-.slide{position:absolute;inset:0;background-size:cover;background-position:center 35%;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
-.slide.on{opacity:1;animation:kb 8s linear forwards}
-@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center 35%;opacity:0;transition:opacity 1.8s ease;transform:scale(1.02)}
+.slide.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.07)}}
 .slides::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1c1a4de0 0%,#1c1a4d9e 38%,#1c1a4dad 70%,#1c1a4d 100%)}
 .hero h1,.hero p,.facts{text-shadow:0 2px 12px #0008}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
@@ -94,15 +89,7 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-weight:700;font-size:15px;color:#c8c5f5;margin:6px 0 0}
 .facts span::before{content:"★ ";color:var(--sun)}
 .scene{display:block;width:100%;height:clamp(150px,20vw,250px);margin-top:6px}
-@keyframes tw{50%{opacity:.25}}.tw{animation:tw 3s ease-in-out infinite}
-.hero h1{animation:up .8s .1s both}.hero p{animation:up .8s .25s both}.hero .cta{animation:up .8s .4s both}.hero .facts{animation:up .8s .55s both}
-.trail{stroke-dasharray:2 14;animation:none}
-.bigst{transform-box:fill-box;transform-origin:center;animation:pop .6s both,spin 14s linear infinite}
-.bigst.s1{animation-delay:1s,1.6s}.bigst.s2{animation-delay:1.3s,1.9s}.bigst.s3{animation-delay:1.6s,2.2s}
-.kite{transform-box:fill-box;transform-origin:0% 100%;animation:bob 3s ease-in-out infinite}
-.kid1,.kid2,.kid3{animation:bob 2.4s ease-in-out infinite}.kid2{animation-delay:.4s}.kid3{animation-delay:.8s}
-.shoot{animation:shoot 7s 2.5s ease-out infinite}
-.house{animation:up .9s .3s both}
+.hero h1{animation:up 1s .15s cubic-bezier(.22,1,.36,1) both}.hero p{animation:up 1s .35s cubic-bezier(.22,1,.36,1) both}.hero .cta{animation:up 1s .55s cubic-bezier(.22,1,.36,1) both}.hero .facts,.dots{animation:up 1s .75s cubic-bezier(.22,1,.36,1) both}
 </style>
 <section class="band hero" id="home">
  <div class="slides" id="slides" aria-hidden="true"></div>
@@ -120,12 +107,10 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14c3a6"/><stop offset="1" stop-color="#0b8f7a"/></linearGradient>
   </defs>
   <g id="sky"></g>
-  <mask id="tm"><path d="M90 300 C 320 40, 760 20, 1110 250" fill="none" stroke="#fff" stroke-width="10" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:draw 2.2s .3s ease-out forwards"/></mask>
-  <path mask="url(#tm)" d="M90 300 C 320 40, 760 20, 1110 250" fill="none" stroke="#ffc93c" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".9"/>
-  <g class="shoot"><path d="M1100 40 l60 -26" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><circle cx="1100" cy="40" r="3" fill="#fff"/></g>
-  <g transform="translate(330 128) scale(1.8)"><use class="bigst s1" href="#st" fill="#ffc93c"/></g>
-  <g transform="translate(600 70) scale(2.4)"><use class="bigst s2" href="#st" fill="#ffc93c"/></g>
-  <g transform="translate(880 118) scale(1.8)"><use class="bigst s3" href="#st" fill="#ffc93c"/></g>
+  <path d="M90 300 C 320 40, 760 20, 1110 250" fill="none" stroke="#ffc93c" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".9"/>
+  <g transform="translate(330 128) scale(1.8)"><use href="#st" fill="#ffc93c"/></g>
+  <g transform="translate(600 70) scale(2.4)"><use href="#st" fill="#ffc93c"/></g>
+  <g transform="translate(880 118) scale(1.8)"><use href="#st" fill="#ffc93c"/></g>
   <path d="M0 290 Q 300 220 620 270 T 1200 250 V360 H0z" fill="url(#hill)" opacity=".85"/>
   <path d="M0 320 Q 260 280 560 312 T 1200 300 V360 H0z" fill="url(#hill2)"/>
  </svg>
@@ -171,9 +156,8 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
 @media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .pc{background:var(--card);border-radius:26px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-.pc{transition:transform .25s,box-shadow .25s}.pc:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 14px 0 color-mix(in srgb,var(--line) 70%,transparent)}
+.pc{transition:box-shadow .3s}.pc:hover{box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 12%,transparent)}
 .pc .art{height:130px;display:grid;place-items:center}
-.pc:hover .art svg{animation:bob 1.2s ease-in-out infinite}
 .pc .in{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
 .age{display:inline-block;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:10px;white-space:nowrap}
 .pc ul{padding-left:18px;margin:0 0 16px;color:var(--mute);font-size:16px}
@@ -196,7 +180,7 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 .sched time{font:800 18px "Baloo 2";color:var(--coralD);white-space:nowrap}
 .sched b{display:block}.sched span{color:var(--mute);font-size:16px}
 .facil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.facil div{background:var(--soft);border-radius:20px;padding:18px;transition:transform .2s}.facil div:hover{transform:scale(1.03)}
+.facil div{background:var(--soft);border-radius:20px;padding:18px}
 .facil b{font-family:"Baloo 2";font-size:20px;display:block;margin-bottom:2px}
 .facil span{font-size:15px;color:var(--mute)}
 .small{font-size:14px;color:var(--mute)}
@@ -229,7 +213,7 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 2px 12px;scrollbar-width:thin}
 .strip figure{flex:none;width:min(78vw,380px);margin:0;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .strip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
-.strip figure:hover img{transform:scale(1.06)}
+.strip img{transition:opacity .3s}.strip figure:hover img{opacity:.92}
 .strip figcaption{padding:12px 16px;font-weight:700;font-size:15px}
 </style>
 <section class="band gal" id="gallery">
@@ -256,8 +240,7 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 .tabs button[aria-pressed=true]{background:var(--coral);color:#fff}
 .ent{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:#1d1b4a;border-radius:16px;padding:12px;margin-bottom:8px}
 .ent i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#1c1a4d}
-@keyframes slide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}.ent{animation:slide .4s both;animation-delay:var(--d,0s)}
-.phone{animation:bob 5s ease-in-out infinite}
+@keyframes fade{from{opacity:0}to{opacity:1}}.ent{animation:fade .5s both;animation-delay:var(--d,0s)}
 .ent b{display:block;font-size:15px}.ent span{font-size:14px;color:#c4c1f2}.ent time{font-size:12px;color:#9a97d6;white-space:nowrap}
 .note{background:#ffc93c;color:#1c1a4d;border-radius:16px;padding:12px 14px;font-size:15px;margin-top:4px}
 .jr .tag{font-size:13px;color:#aaa7e0;margin-top:34px;text-align:center}
@@ -287,7 +270,6 @@ p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%}
 <style>
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 @media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}}
-.tq{transition:transform .25s}.tq:hover{transform:translateY(-5px)}
 .tq{background:var(--soft);border-radius:24px;padding:22px 22px 18px;margin:0;display:flex;flex-direction:column}
 .tq .s{color:var(--sun);letter-spacing:2px;font-size:18px}
 .tq p{font-size:16.5px;flex:1}
@@ -371,7 +353,6 @@ form.f{background:var(--card);border:2px solid var(--line);border-radius:26px;pa
 .foot .big{font:800 clamp(26px,3vw,34px)/1.1 "Baloo 2";color:#fff;margin-bottom:12px}
 .foot .big span{color:var(--sun)}
 .copy{border-top:1px solid #34317a;margin-top:32px;padding-top:18px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-.wa{animation:pulse 2.4s 3s infinite;transition:transform .2s}.wa:hover{transform:scale(1.08)}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px #0004}
 </style>
 <footer class="band foot" id="contact">
@@ -401,16 +382,24 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 document.documentElement.classList.add('js');
-const rvSel='.band:not(.hero) h2, .band:not(.hero) .lead, .ticks li, .mission, .pc, .facil div, .sched li, .jr ul, .phone, .strip, .tq, .fq details, .steps li, form.f, .fgrid>div';
-const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
-const arm=()=>{document.querySelectorAll(rvSel).forEach(el=>{if(el.classList.contains('rv'))return;const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',(Math.min(sib,5)*.08)+'s');el.classList.add('rv');io?io.observe(el):el.classList.add('in')})};
-setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),1500);
+const rvMap=[
+ ['.band:not(.hero) h2','rv',0],['.band:not(.hero) .lead','rv',0],
+ ['#about .two>div:first-child','rv-l',0],['.mission','rv-r',0],['.ticks li','rv',.1],['.vals div','rv-z',.08],
+ ['.pc','rv',.15],
+ ['.facil div','rv',.1],['.sched li','rv-r',.07],
+ ['.ghead','rv',0],['.strip','rv-r',0],
+ ['.jr .wrap>div:first-child','rv-l',0],['.phone','rv-r',0],
+ ['.tq','rv',.1],['.fq details','rv',.06],
+ ['#visit .vgrid>div','rv-l',0],['form.f','rv-r',0],['.fgrid>div','rv',.1]];
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -60px 0px'}):null;
+const arm=()=>{rvMap.forEach(([sel,cls,st])=>{const els=[...document.querySelectorAll(sel)];els.forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const sibs=[...el.parentElement.children].filter(x=>x.matches(sel));el.style.setProperty('--d',(Math.min(sibs.indexOf(el),6)*st)+'s');el.classList.add(cls);io?io.observe(el):el.classList.add('in')})})};
+setTimeout(()=>document.querySelectorAll('[data-rv]:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),1500);
 const mb=$('#menuBtn'),nav=$('#nav');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const stars=(n,w,h)=>Array.from({length:n},(_,i)=>`<circle class="${i%4?'':'tw'}" style="animation-delay:${(rnd()*3).toFixed(1)}s" cx="${(rnd()*w).toFixed(0)}" cy="${(rnd()*h).toFixed(0)}" r="${(rnd()*1.6+.5).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
+const stars=(n,w,h)=>Array.from({length:n},(_,i)=>`<circle cx="${(rnd()*w).toFixed(0)}" cy="${(rnd()*h).toFixed(0)}" r="${(rnd()*1.6+.5).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
 $('#sky').innerHTML=stars(70,1200,240);
 const js=$('#jsky');const drawJ=()=>{seed=11;js.innerHTML=stars(60,js.clientWidth||1200,js.clientHeight||700)};const jro=new ResizeObserver(drawJ);jro.observe(js);
 
